@@ -13,9 +13,52 @@ public class TareasController : ControllerBase
     public TareasController(AppDbContext context) => _context = context;
 
     [HttpGet]
-    public async Task<IActionResult> GetAll() =>
-        Ok(await _context.Tareas.ToListAsync());
+public async Task<IActionResult> GetAll(
+    [FromQuery] string? estado,
+    [FromQuery] string? prioridad,
+    [FromQuery] DateTime? fechaInicio,
+    [FromQuery] DateTime? fechaFin)
+{
+    // Validar fechas
+    if (fechaInicio.HasValue && fechaFin.HasValue && fechaInicio > fechaFin)
+        return BadRequest("fechaInicio no puede ser mayor que fechaFin.");
 
+    // Validar estado
+    if (!string.IsNullOrEmpty(estado) &&
+        !Enum.TryParse<EstadoTarea>(estado, true, out _))
+        return BadRequest("Estado no válido. Use: Pendiente, EnProceso o Completada.");
+
+    // Validar prioridad
+    if (!string.IsNullOrEmpty(prioridad) &&
+        !Enum.TryParse<PrioridadTarea>(prioridad, true, out _))
+        return BadRequest("Prioridad no válida. Use: Baja, Media o Alta.");
+
+    var query = _context.Tareas.AsQueryable();
+
+    if (!string.IsNullOrEmpty(estado) &&
+        Enum.TryParse<EstadoTarea>(estado, true, out var estadoEnum))
+    {
+        query = query.Where(t => t.Estado == estadoEnum);
+    }
+
+    if (!string.IsNullOrEmpty(prioridad) &&
+        Enum.TryParse<PrioridadTarea>(prioridad, true, out var prioridadEnum))
+    {
+        query = query.Where(t => t.Prioridad == prioridadEnum);
+    }
+
+    if (fechaInicio.HasValue)
+    {
+        query = query.Where(t => t.FechaVencimiento >= fechaInicio.Value);
+    }
+
+    if (fechaFin.HasValue)
+    {
+        query = query.Where(t => t.FechaVencimiento <= fechaFin.Value);
+    }
+
+    return Ok(await query.ToListAsync());
+}
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(int id)
     {
