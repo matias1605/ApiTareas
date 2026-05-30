@@ -151,3 +151,4 @@ C:\Users\Matias\ApiTareas\obj\Debug\net8.0\refint\ApiTareas.dll
 C:\Users\Matias\ApiTareas\obj\Debug\net8.0\ApiTareas.pdb
 C:\Users\Matias\ApiTareas\obj\Debug\net8.0\ApiTareas.genruntimeconfig.cache
 C:\Users\Matias\ApiTareas\obj\Debug\net8.0\ref\ApiTareas.dll
+C:\Users\Matias\ApiTareas\bin\Debug\net8.0\ML\sentiment_data.csv
