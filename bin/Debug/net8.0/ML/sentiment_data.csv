@@ -1,0 +1,11 @@
+Texto,Sentimiento
+La tarea fue completada correctamente,true
+El sistema funciona muy bien,true
+Excelente trabajo del equipo,true
+Todo salió perfecto,true
+Muy buen resultado,true
+El sistema falló completamente,false
+No funciona nada,false
+Pésimo rendimiento del sistema,false
+Error crítico en producción,false
+Todo está mal y roto,false
